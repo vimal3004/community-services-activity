@@ -1,0 +1,128 @@
+I want to build a complete mobile application called 
+"Community Service Volunteer Tracker".
+
+PROJECT OVERVIEW:
+The application helps colleges, NGOs, and organizations digitally manage 
+community service volunteers, activities, and service hours. 
+It replaces manual registers with a mobile-based tracking system.
+
+TECH STACK:
+Frontend: React Native (Expo, TypeScript, Expo Router)
+Backend: FastAPI (Python)
+Database: SQLite (development) / PostgreSQL (optional)
+Architecture: Client–Server using REST APIs
+
+FRONTEND REQUIREMENTS (REACT NATIVE):
+
+Create a clean, modern mobile UI with the following screens:
+
+1. Dashboard / Home Screen
+- Show total service hours completed
+- Show number of activities participated
+- Show upcoming community service activities
+- Display progress bar for service hours
+
+2. Volunteer Profile Screen
+- Volunteer name, email, phone
+- Total approved service hours
+- List of activities joined
+- Achievement badges earned
+
+3. Activities Screen
+- List all community service activities
+- Each activity should include:
+  - Activity name
+  - Date
+  - Location
+  - Description
+- Option for volunteers to enroll in activities
+
+4. Log Service Hours Screen
+- Select completed activity
+- Enter number of hours worked
+- Submit service log to backend
+- Status shown as Pending / Approved
+
+5. Reports / Progress Screen
+- Weekly and monthly service hour summary
+- Progress visualization
+- Certificate eligibility status
+
+Use tab-based navigation.
+Use reusable components and responsive design.
+Integrate frontend with backend APIs using fetch.
+
+BACKEND REQUIREMENTS (FASTAPI):
+
+Build a REST API using FastAPI with the following features:
+
+1. Volunteer Management APIs
+- Register volunteer
+- Get volunteer profile
+- Update volunteer details
+
+2. Activity Management APIs
+- Create community service activities
+- Fetch all activities
+- Fetch activities by volunteer
+
+3. Service Hour Logging APIs
+- Submit service hours
+- Approve or reject service logs
+- Calculate total approved hours
+
+4. Reports APIs
+- Get volunteer progress summary
+- Get activity-wise contribution
+- Certificate eligibility check
+
+Use:
+- Pydantic for request validation
+- SQLAlchemy ORM
+- Modular folder structure
+- Proper error handling
+- Automatic Swagger documentation
+
+DATABASE DESIGN:
+Create tables for:
+- Volunteers
+- Activities
+- ServiceLogs
+- Achievements (optional)
+
+PROJECT STRUCTURE:
+
+Frontend:
+community-service-app/
+ ├── app/
+ │   ├── (tabs)/
+ │   │   ├── index.tsx
+ │   │   ├── profile.tsx
+ │   │   ├── activities.tsx
+ │   │   ├── loghours.tsx
+ │   │   └── reports.tsx
+ │   └── _layout.tsx
+ ├── services/
+ ├── components/
+ └── assets/
+
+Backend:
+backend/
+ ├── main.py
+ ├── database.py
+ ├── models.py
+ ├── schemas.py
+ ├── routes/
+ │   ├── volunteers.py
+ │   ├── activities.py
+ │   └── service_logs.py
+ ├── init_db.py
+ └── requirements.txt
+
+ADDITIONAL REQUIREMENTS:
+- Clear comments in code
+- Beginner-friendly structure
+- Easy to explain in viva
+- Real-world realistic data handling
+
+Generate the complete project step by step with explanations.
