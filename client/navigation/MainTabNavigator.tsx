@@ -1,6 +1,7 @@
 import React from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Feather } from "@expo/vector-icons";
+import { Ionicons } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import { Platform, StyleSheet } from "react-native";
 
@@ -9,6 +10,8 @@ import ActivitiesStackNavigator from "@/navigation/ActivitiesStackNavigator";
 import LogHoursStackNavigator from "@/navigation/LogHoursStackNavigator";
 import ReportsStackNavigator from "@/navigation/ReportsStackNavigator";
 import ProfileStackNavigator from "@/navigation/ProfileStackNavigator";
+
+import VolunteersScreen from "@/screens/VolunteersScreen";
 import { useTheme } from "@/hooks/useTheme";
 
 export type MainTabParamList = {
@@ -16,6 +19,7 @@ export type MainTabParamList = {
   ActivitiesTab: undefined;
   LogHoursTab: undefined;
   ReportsTab: undefined;
+  Volunteers: undefined;
   ProfileTab: undefined;
 };
 
@@ -50,6 +54,7 @@ export default function MainTabNavigator() {
         headerShown: false,
       }}
     >
+      {/* Home Dashboard */}
       <Tab.Screen
         name="DashboardTab"
         component={DashboardStackNavigator}
@@ -60,6 +65,8 @@ export default function MainTabNavigator() {
           ),
         }}
       />
+
+      {/* Activities */}
       <Tab.Screen
         name="ActivitiesTab"
         component={ActivitiesStackNavigator}
@@ -70,6 +77,8 @@ export default function MainTabNavigator() {
           ),
         }}
       />
+
+      {/* Log Hours */}
       <Tab.Screen
         name="LogHoursTab"
         component={LogHoursStackNavigator}
@@ -80,6 +89,8 @@ export default function MainTabNavigator() {
           ),
         }}
       />
+
+      {/* Reports */}
       <Tab.Screen
         name="ReportsTab"
         component={ReportsStackNavigator}
@@ -90,6 +101,20 @@ export default function MainTabNavigator() {
           ),
         }}
       />
+
+      {/* Volunteers */}
+      <Tab.Screen
+        name="Volunteers"
+        component={VolunteersScreen}
+        options={{
+          title: "Volunteers",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="people" size={size} color={color} />
+          ),
+        }}
+      />
+
+      {/* Profile */}
       <Tab.Screen
         name="ProfileTab"
         component={ProfileStackNavigator}

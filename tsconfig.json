@@ -1,14 +1,32 @@
 {
-  "extends": "expo/tsconfig.base.json",
   "compilerOptions": {
-    "strict": true,
-    "esModuleInterop": true,
+    "baseUrl": ".",
     "paths": {
-      "@/*": ["./client/*"],
-      "@shared/*": ["./shared/*"]
+      "@/*": [
+        "./*"
+      ],
+      "@/components/*": [
+        "client/components/*"
+      ],
+      "@/navigation/*": [
+        "client/navigation/*"
+      ],
+      "@/hooks/*": [
+        "client/hooks/*"
+      ],
+      "@/screens/*": [
+        "client/screens/*"
+      ],
+      "@/lib/*": [
+        "client/lib/*"
+      ]
     },
-    "types": ["node"]
+    "jsx": "react-native",
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "allowSyntheticDefaultImports": true,
+    "skipLibCheck": true
   },
-  "include": ["**/*.ts", "**/*.tsx"],
-  "exclude": ["node_modules", "build", "dist", "**/*.test.ts"],
+  "extends": "expo/tsconfig.base"
 }
